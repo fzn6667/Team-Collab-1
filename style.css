@@ -7,8 +7,8 @@
   --accent-green: #34d399;
   --text-light: #ffffff;
   --text-muted: #e2e8f0;
-  --font-main: 'Poppins', sans-serif;
-  --font-script: 'Caveat', cursive;
+  --font-main: "Poppins", sans-serif;
+  --font-script: "Caveat", cursive;
 }
 
 * {
@@ -36,15 +36,15 @@ body {
   width: 100%;
   min-height: 460px;
   /* Uses local assets/hero-bg.jpg first, falls back to mountain lake image */
-  background: 
+  background:
     linear-gradient(
       90deg,
       rgba(9, 28, 30, 0.85) 0%,
       rgba(13, 38, 38, 0.55) 45%,
       rgba(13, 38, 38, 0.15) 100%
     ),
-    url('assets/hero-bg.jpg'),
-    url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80');
+    url("assets/hero-bg.jpg"),
+    url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80");
   background-size: cover;
   background-position: center 60%;
   color: var(--text-light);
@@ -63,7 +63,11 @@ body {
    ========================================================= */
 .navbar {
   width: 100%;
-  background: linear-gradient(180deg, rgba(8, 25, 26, 0.9) 0%, rgba(8, 25, 26, 0.45) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(8, 25, 26, 0.9) 0%,
+    rgba(8, 25, 26, 0.45) 100%
+  );
   padding: 14px 40px;
 }
 
@@ -217,7 +221,9 @@ body {
   padding: 11px 24px;
   border-radius: 999px;
   box-shadow: 0 4px 15px rgba(110, 231, 183, 0.35);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .hero-cta:hover {
@@ -380,4 +386,220 @@ body {
   font-size: 0.85rem;
   color: #334155;
   line-height: 1.5;
+}
+/* =========================================================
+   SYEDA NAZISH: FOOTER + RESPONSIVE STYLING
+   ========================================================= */
+
+/* ---------- Footer ---------- */
+footer#contact.blank-footer {
+  background: linear-gradient(90deg, #0a3438 0%, #0f4a45 100%);
+  color: var(--text-light);
+  min-height: auto;
+  padding: 22px 40px;
+}
+
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-mint);
+  text-decoration: none;
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding-right: 24px;
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.footer-mountain {
+  width: 56px;
+  height: auto;
+}
+
+.footer-tagline {
+  flex: 1;
+  text-align: center;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.footer-social {
+  display: flex;
+  gap: 22px;
+}
+
+.footer-social a {
+  color: var(--text-light);
+  font-size: 1.5rem;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.footer-social a:hover {
+  color: var(--accent-mint);
+  transform: translateY(-3px);
+}
+
+/* ---------- Tablet (up to 992px) ---------- */
+@media (max-width: 992px) {
+  .navbar {
+    padding: 14px 20px;
+  }
+  .nav-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .hero-content {
+    padding: 28px 20px 10px;
+  }
+  .hero-title {
+    font-size: 3rem;
+  }
+  .script-callout {
+    font-size: 1.9rem;
+  }
+}
+
+/* ---------- Mobile (up to 768px) ---------- */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+  }
+  .hero-wrapper {
+    padding-bottom: 40px;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  .hero-left {
+    max-width: 100%;
+  }
+  .hero-welcome {
+    font-size: 1.3rem;
+  }
+  .hero-title {
+    font-size: 2.6rem;
+  }
+  .hero-desc br {
+    display: none;
+  }
+  .hero-right {
+    align-self: center;
+    padding-right: 0;
+    margin-top: 0;
+  }
+
+  footer#contact.blank-footer {
+    padding: 24px 20px;
+  }
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  .footer-brand {
+    border-right: none;
+    padding-right: 0;
+  }
+  .footer-brand::after {
+    display: none;
+  }
+  .footer-tagline {
+    flex: none;
+  }
+}
+
+/* ---------- Small Mobile (up to 480px) ---------- */
+@media (max-width: 480px) {
+  .nav-item {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+  .lang-toggle {
+    font-size: 0.8rem;
+    padding: 5px 12px;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
+  }
+  .hero-tagline {
+    font-size: 1rem;
+  }
+  .hero-desc {
+    font-size: 0.9rem;
+  }
+  .hero-cta {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  .script-callout {
+    font-size: 1.6rem;
+  }
+
+  .footer-brand {
+    font-size: 1.1rem;
+  }
+  .footer-tagline {
+    font-size: 1rem;
+  }
+  .footer-social a {
+    font-size: 1.3rem;
+  }
+}
+
+/* ---------- Footer polish ---------- */
+footer#contact.blank-footer {
+  padding: 30px 40px;
+  background:
+    repeating-radial-gradient(
+      circle at 85% 120%,
+      rgba(255, 255, 255, 0.04) 0,
+      rgba(255, 255, 255, 0.04) 2px,
+      transparent 2px,
+      transparent 22px
+    ),
+    linear-gradient(90deg, #0a3438 0%, #0f4a45 100%);
+}
+
+.footer-brand {
+  padding-right: 30px;
+  border-right: none;
+  position: relative;
+}
+
+.footer-brand::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 48px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.footer-tagline {
+  font-size: 1.2rem;
+  color: #f1f5f9;
 }
