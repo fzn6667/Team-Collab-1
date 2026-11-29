@@ -259,7 +259,6 @@ body {
   min-height: 120px; /* Keeps empty space clean until teammates add their code */
 }
 
-
 /* =========================================================
    SHEHROZ: OUR TEAM + PROFILE CARDS
    ========================================================= */
@@ -321,7 +320,9 @@ body {
   padding: 26px 22px 20px;
   text-align: center;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .team-card:hover {
@@ -451,6 +452,42 @@ footer#contact.blank-footer {
   transform: translateY(-3px);
 }
 
+/* ---------- Footer polish ---------- */
+footer#contact.blank-footer {
+  padding: 30px 40px;
+  background:
+    repeating-radial-gradient(
+      circle at 85% 120%,
+      rgba(255, 255, 255, 0.04) 0,
+      rgba(255, 255, 255, 0.04) 2px,
+      transparent 2px,
+      transparent 22px
+    ),
+    linear-gradient(90deg, #0a3438 0%, #0f4a45 100%);
+}
+
+.footer-brand {
+  padding-right: 30px;
+  border-right: none;
+  position: relative;
+}
+
+.footer-brand::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 48px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.footer-tagline {
+  font-size: 1.2rem;
+  color: #f1f5f9;
+}
+
 /* ---------- Tablet (up to 992px) ---------- */
 @media (max-width: 992px) {
   .navbar {
@@ -568,38 +605,33 @@ footer#contact.blank-footer {
   }
 }
 
-/* ---------- Footer polish ---------- */
-footer#contact.blank-footer {
-  padding: 30px 40px;
-  background:
-    repeating-radial-gradient(
-      circle at 85% 120%,
-      rgba(255, 255, 255, 0.04) 0,
-      rgba(255, 255, 255, 0.04) 2px,
-      transparent 2px,
-      transparent 22px
-    ),
-    linear-gradient(90deg, #0a3438 0%, #0f4a45 100%);
+/* ---------- Team section responsive ---------- */
+@media (max-width: 1100px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.footer-brand {
-  padding-right: 30px;
-  border-right: none;
-  position: relative;
+@media (max-width: 768px) {
+  .team-container {
+    padding: 40px 20px 30px;
+  }
+  .team-title {
+    font-size: 1.9rem;
+  }
+  .team-line {
+    flex: 0 1 60px;
+  }
 }
 
-.footer-brand::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 48px;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.footer-tagline {
-  font-size: 1.2rem;
-  color: #f1f5f9;
+@media (max-width: 600px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+  .team-subtitle {
+    font-size: 0.9rem;
+    padding: 0 10px;
+  }
 }
